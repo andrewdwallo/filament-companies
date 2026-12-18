@@ -23,7 +23,7 @@ abstract class Company extends Model
      */
     public function allUsers(): Collection
     {
-        return $this->users->merge([$this->owner]);
+        return $this->users->merge(array_filter([$this->owner]));
     }
 
     /**
@@ -51,7 +51,7 @@ abstract class Company extends Model
     public function hasUserWithEmail(string $email): bool
     {
         return $this->allUsers()->contains(static function ($user) use ($email) {
-            return $user->email === $email;
+            return $user?->email === $email;
         });
     }
 

@@ -108,7 +108,7 @@
                                     <div class="text-right">
                                         <!-- Manage Company Employee Role -->
                                         @if (Gate::check('removeCompanyEmployee', $company))
-                                            <x-filament::button size="sm" color="danger" outlined="true" wire:click="cancelCompanyInvitation({{ $invitation->id }})">
+                                            <x-filament::button size="sm" color="danger" outlined="true" wire:click="cancelCompanyInvitation('{{ $invitation->id }}')">
                                                 {{ __('filament-companies::default.buttons.cancel') }}
                                             </x-filament::button>
                                         @endif

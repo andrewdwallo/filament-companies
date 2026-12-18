@@ -2,7 +2,7 @@
 
 namespace Wallo\FilamentCompanies\Concerns\Base;
 
-use App\Models\CompanyInvitation;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\URL;
 use Wallo\FilamentCompanies\Http\Controllers\CompanyInvitationController;
@@ -64,8 +64,17 @@ trait HasRoutes
         return static::route('oauth.redirect', compact('provider'));
     }
 
-    public static function generateAcceptInvitationUrl(CompanyInvitation $invitation): string
+    public static function generateAcceptInvitationUrl(Model $invitation): string
     {
-        return URL::signedRoute(static::generateRouteName('invitations.accept'), compact('invitation'));
+        $routeName = static::generateRouteName('invitations.accept');
+        $parameters = ['invitation' => $invitation];
+
+        $route = Route::getRoutes()->getByName($routeName);
+
+        if ($route && in_array('tenant', $route->parameterNames(), true)) {
+            $parameters['tenant'] = $invitation->company;
+        }
+
+        return URL::signedRoute($routeName, $parameters);
     }
 }

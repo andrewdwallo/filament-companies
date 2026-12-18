@@ -19,11 +19,18 @@ class CompanyInvitationController extends Controller
     /**
      * Accept a company invitation.
      */
-    public function accept(Request $request, int | string $invitationId): Redirector | RedirectResponse | null
+    public function accept(Request $request, int | string | null $invitationId = null): Redirector | RedirectResponse | null
     {
+        $invitationId = $request->route('invitation') ?? $invitationId;
+
         $model = FilamentCompanies::companyInvitationModel();
 
         $invitation = $model::whereKey($invitationId)->firstOrFail();
+
+        if (($currentTenant = Filament::getTenant()) && $invitation->company->getKey() !== $currentTenant->getKey()) {
+            abort(404);
+        }
+
         $user = FilamentCompanies::userModel()::where('email', $invitation->email)->first();
 
         app(AddsCompanyEmployees::class)->add(
@@ -52,8 +59,10 @@ class CompanyInvitationController extends Controller
      *
      * @throws AuthorizationException
      */
-    public function destroy(Request $request, int $invitationId): Redirector | RedirectResponse
+    public function destroy(Request $request, int | string | null $invitationId = null): Redirector | RedirectResponse
     {
+        $invitationId = $request->route('invitation') ?? $invitationId;
+
         $model = FilamentCompanies::companyInvitationModel();
 
         $invitation = $model::whereKey($invitationId)->firstOrFail();

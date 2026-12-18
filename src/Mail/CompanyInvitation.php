@@ -2,8 +2,8 @@
 
 namespace Wallo\FilamentCompanies\Mail;
 
-use App\Models\CompanyInvitation as CompanyInvitationModel;
 use Illuminate\Bus\Queueable;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
 use Wallo\FilamentCompanies\FilamentCompanies;
@@ -16,14 +16,14 @@ class CompanyInvitation extends Mailable
     /**
      * The company invitation instance.
      */
-    public CompanyInvitationModel $invitation;
+    public Model $invitation;
 
     /**
      * Create a new message instance.
      *
      * @return void
      */
-    public function __construct(CompanyInvitationModel $invitation)
+    public function __construct(Model $invitation)
     {
         $this->invitation = $invitation;
     }
